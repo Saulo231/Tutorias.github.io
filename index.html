@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descubre quién soy</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .qa {
+      margin-bottom: 15px;
+      padding: 12px;
+      border-left: 4px solid #007bff;
+      background-color: #f1f5ff;
+      border-radius: 6px;
+    }
+
+    .qa strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #007bff;
+    }
+
+    #revealBtn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    #revealBtn:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .result img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid #007bff;
+    }
+
+    .result h2 {
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    .result p {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Descubre quién soy</h1>
+
+    <div class="qa">
+      <strong>¿Cual es mi serie favorita?</strong>
+      Breaking Bad
+    </div>
+
+    <div class="qa">
+      <strong>¿Cual es mi cantante favorito?</strong>
+      Mon Laferte
+    </div>
+
+    <div class="qa">
+      <strong>¿Cuales son mis caracteristicas?</strong>
+      Uso lentes y tengo cabello chino
+    </div>
+
+    <div class="qa">
+      <strong>¿Pasatiempo preferido?</strong>
+      Tocar instrumentos y videojuegos
+    </div>
+
+    <div class="qa">
+      <strong>¿Animal favorito?</strong>
+      El pato🦆
+    </div>
+
+    <button id="revealBtn">Revelar quién soy</button>
+
+    <div class="result" id="result">
+      <img id="photo" src="yo.jpeg" alt="Foto de la persona">
+      <h2 id="name">Persona Misteriosa</h2>
+      <p>¡Ahora ya sabes quién era!</p>
+    </div>
+  </div>
+
+  <script>
+    const revealBtn = document.getElementById("revealBtn");
+    const result = document.getElementById("result");
+
+    const MISTERIO = {
+      nombre: "Saulo",
+      foto: "yo.jpeg"
+    };
+
+    revealBtn.addEventListener("click", () => {
+      document.getElementById("name").textContent = MISTERIO.nombre;
+      document.getElementById("photo").src = MISTERIO.foto;
+      result.style.display = "block";
+      revealBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
